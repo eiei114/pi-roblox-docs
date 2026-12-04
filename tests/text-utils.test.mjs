@@ -12,6 +12,30 @@ test("firstSentence compacts whitespace and truncates with ellipsis", () => {
   assert.equal(firstSentence("abcdefghij", 5), "abcd…");
 });
 
+test("firstSentence cuts at the last sentence terminator inside the budget", () => {
+  const doc = "Returns the number of players. Also used by leaderboards. Accepts an optional filter.";
+  assert.equal(firstSentence(doc, 48), "Returns the number of players.…");
+  assert.equal(firstSentence("Stop! Go? Yes. More text follows here.", 16), "Stop! Go? Yes.…");
+});
+
+test("firstSentence falls back to a word boundary when no terminator fits", () => {
+  const result = firstSentence("Returns the number of players in the game", 20);
+  assert.equal(result, "Returns the number…");
+  // A word ending exactly at the budget is kept whole.
+  assert.equal(firstSentence("Hello world more", 12), "Hello world…");
+});
+
+test("firstSentence returns exact-fit text unchanged and never exceeds maxChars", () => {
+  assert.equal(firstSentence("Hello world.", 12), "Hello world.");
+  const doc = "Returns the number of players. Also used by leaderboards. Accepts an optional filter.";
+  for (let maxChars = 1; maxChars <= doc.length + 5; maxChars += 1) {
+    const result = firstSentence(doc, maxChars);
+    assert.ok(result.length <= maxChars, `length ${result.length} exceeds ${maxChars}`);
+  }
+  // Terminator landing exactly on the budget still fits with the ellipsis.
+  assert.equal(firstSentence("Hello world. More text here.", 13), "Hello world.…");
+});
+
 test("splitTokens splits camelCase and acronyms into lowercase tokens", () => {
   assert.deepEqual(splitTokens("EasingStyle"), ["easing", "style"]);
   assert.deepEqual(splitTokens("HTTPRequest"), ["http", "request"]);
