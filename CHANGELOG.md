@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.5] - Unreleased
+
+### Fixed
+
+- `docs/verification/pi-sdk-smoke.json` (shipped in the npm tarball) now records the SDK wave `package.json` `devDependencies` actually pins instead of the stale 1.5.0 one, and `tests/pi-sdk-smoke-contract.test.mjs` fails when the curated report drifts from the pinned `sdk_versions`/`verification_contract` (DOT-4824).
+
 ## [0.5.4] - Unreleased
 
 ### Fixed

@@ -120,14 +120,14 @@ index hit-rate) so coverage is observable rather than anecdotal.
 
 ## `pi-extension-template` compliance checklist
 
-Current status as of v0.5.4. Deviations are tracked here so they are intentional.
+Current status as of v0.5.5. Deviations are tracked here so they are intentional.
 
 | Item | Status | Note |
 | --- | --- | --- |
 | `pi.extensions` declared in `package.json` | ✅ done | `["./extensions"]` |
 | `pi-package` keyword for discoverability | ✅ done | — |
 | `publishConfig.access = "public"` | ✅ done | — |
-| `npm run check` (typecheck + test + Pi SDK smoke + pack:dry) | ✅ done | Pi SDK behavior smoke uses an isolated real 1.5.0 host. |
+| `npm run check` (typecheck + test + Pi SDK smoke + pack:dry) | ✅ done | Pi SDK behavior smoke uses an isolated real Pi SDK host — the verified wave and platform are the `sdk_versions`/`platform` recorded in `docs/verification/pi-sdk-smoke.json` (currently `1.7.0` on `linux`), and `tests/pi-sdk-smoke-contract.test.mjs` fails when that report drifts from `package.json` `devDependencies`. |
 | `version:check` PR guard | ✅ done | `scripts/check-version-bump.mjs` |
 | CI validates PRs + `main` | ✅ done | `.github/workflows/ci.yml` |
 | Auto-release → publish handoff | ✅ done | `auto-release.yml` → `publish.yml` |

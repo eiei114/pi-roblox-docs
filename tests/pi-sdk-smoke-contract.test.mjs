@@ -14,6 +14,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+const curatedReport = JSON.parse(readFileSync(resolve(root, "docs/verification/pi-sdk-smoke.json"), "utf8"));
 const pinnedSdkVersion = manifest.devDependencies?.["@earendil-works/pi-coding-agent"];
 
 const status = { type: "extension_ui_request", method: "setStatus", statusKey: "roblox-docs", statusText: "roblox-docs: run roblox_sync" };
@@ -32,6 +33,16 @@ test("SDK behavior contract and JSONL parser are explicit", () => {
     "@earendil-works/pi-tui": manifest.devDependencies?.["@earendil-works/pi-tui"],
   });
   assert.deepEqual(parseJsonLines(`not-json\r\n${JSON.stringify(inventory)}\n\n`), [inventory]);
+});
+
+test("curated verification report records the pinned SDK wave", () => {
+  assert.equal(curatedReport.verification_contract, VERIFICATION_CONTRACT);
+  assert.deepEqual(curatedReport.sdk_versions, {
+    "@earendil-works/pi-agent-core": manifest.devDependencies?.["@earendil-works/pi-agent-core"],
+    "@earendil-works/pi-ai": manifest.devDependencies?.["@earendil-works/pi-ai"],
+    "@earendil-works/pi-coding-agent": manifest.devDependencies?.["@earendil-works/pi-coding-agent"],
+    "@earendil-works/pi-tui": manifest.devDependencies?.["@earendil-works/pi-tui"],
+  }, "docs/verification/pi-sdk-smoke.json is stale: rerun `node scripts/pi-sdk-smoke.mjs --update-curated-report`");
 });
 
 test("report redaction covers nested JSON stdout and rejects local Windows paths", () => {
