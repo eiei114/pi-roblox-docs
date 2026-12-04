@@ -3,7 +3,19 @@ export const MAX_OUTPUT_CHARS = 45_000;
 export function firstSentence(text: string, maxChars: number): string {
   const compact = text.replace(/\s+/g, " ").trim();
   if (compact.length <= maxChars) return compact;
-  return compact.slice(0, maxChars - 1).trimEnd() + "…";
+  const budget = maxChars - 1; // reserve one char for the ellipsis
+  let end = 0;
+  for (const match of compact.matchAll(/[.!?](?= |$)/g)) {
+    const stop = match.index + 1;
+    if (stop > budget) break;
+    end = stop;
+  }
+  if (end === 0) {
+    // No sentence terminator fits: fall back to the last word boundary.
+    end = compact.lastIndexOf(" ", budget);
+    if (end < 1) end = budget; // single word longer than the budget: hard cut
+  }
+  return compact.slice(0, end).trimEnd() + "…";
 }
 
 export function splitTokens(text: string): string[] {

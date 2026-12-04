@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.4] - Unreleased
+
+### Fixed
+
+- `firstSentence` now cuts search-result descriptions at the last sentence terminator that fits the budget, falling back to a word boundary instead of truncating mid-word (DOT-4708).
+
 ## [0.5.3] - Unreleased
 
 ### Fixed
