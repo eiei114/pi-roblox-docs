@@ -127,7 +127,7 @@ Current status as of v0.5.4. Deviations are tracked here so they are intentional
 | `pi.extensions` declared in `package.json` | ✅ done | `["./extensions"]` |
 | `pi-package` keyword for discoverability | ✅ done | — |
 | `publishConfig.access = "public"` | ✅ done | — |
-| `npm run check` (typecheck + test + Pi SDK smoke + pack:dry) | ✅ done | Pi SDK behavior smoke uses an isolated real 1.5.0 host. |
+| `npm run check` (typecheck + test + Pi SDK smoke + pack:dry) | ✅ done | Pi SDK behavior smoke uses an isolated real 1.7.0 host on `linux`; `tests/pi-sdk-smoke-contract.test.mjs` fails if `docs/verification/pi-sdk-smoke.json` drifts from the pinned `devDependencies`. |
 | `version:check` PR guard | ✅ done | `scripts/check-version-bump.mjs` |
 | CI validates PRs + `main` | ✅ done | `.github/workflows/ci.yml` |
 | Auto-release → publish handoff | ✅ done | `auto-release.yml` → `publish.yml` |
