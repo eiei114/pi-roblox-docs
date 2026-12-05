@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.7] - Unreleased
+
+### Fixed
+
+- The outbound `User-Agent` sent to `raw.githubusercontent.com` and DevForum is now derived from `package.json` at module load (`pi-roblox-docs/<version>`) instead of the hardcoded `pi-roblox-docs/0.3.0`. The version is validated against a strict semver pattern; a readable manifest with a missing or invalid version fails at startup, and only an unreadable manifest falls back to the documented `pi-roblox-docs/0.0.0` constant (DOT-4709).
+
 ## [0.5.6] - Unreleased
 
 ### Fixed

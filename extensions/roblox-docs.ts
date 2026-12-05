@@ -1,6 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import * as os from "node:os";
 import * as path from "node:path";
 import {
@@ -28,7 +29,32 @@ import {
 import { clampLimit, firstSentence, splitTokens, truncateOutput } from "./text-utils.js";
 
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox";
-const USER_AGENT = "pi-roblox-docs/0.3.0";
+
+// Strict semver (official pattern): rejects leading zeros and any non-ASCII or
+// whitespace character, so the resolved value is always a single-line,
+// header-safe ASCII token.
+const SEMVER_VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
+// Documented fallback: only used when package.json cannot be read at all, so
+// the extension still loads. A readable manifest with a missing or invalid
+// version is a startup error instead of a silently wrong header.
+const USER_AGENT_FALLBACK = "pi-roblox-docs/0.0.0";
+
+function resolveUserAgent(): string {
+  let manifest: { version?: unknown };
+  try {
+    manifest = createRequire(import.meta.url)("../package.json") as { version?: unknown };
+  } catch {
+    return USER_AGENT_FALLBACK;
+  }
+  const version = manifest.version;
+  if (typeof version !== "string" || !SEMVER_VERSION_PATTERN.test(version)) {
+    throw new Error(`pi-roblox-docs: package.json version is missing or not valid semver: ${JSON.stringify(version)}`);
+  }
+  return `pi-roblox-docs/${version}`;
+}
+
+// Exported so tests can assert it tracks package.json; not part of the tool surface.
+export const USER_AGENT = resolveUserAgent();
 const DEFAULT_LANGUAGE = "en-us";
 const DEFAULT_SEARCH_LIMIT = 15;
 const MAX_SEARCH_LIMIT = 50;
