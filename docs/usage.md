@@ -86,6 +86,12 @@ node scripts/coverage-report.mjs tests/fixtures/api-dump-sample.json --json
 
 The script never fetches over the network; run `roblox_sync` first if you want it to inspect the live cache. Exit codes: `0` totals match, `1` dump and indexed totals differ, `2` usage or file error.
 
+## Architecture
+
+For contributors: [architecture.md](architecture.md) describes the cache, data,
+search and tool layer boundaries — which module owns cache invalidation,
+ranking, and output truncation — so a fix lands in the right layer.
+
 ## Troubleshooting
 
 | Symptom | Likely cause | What to do |
