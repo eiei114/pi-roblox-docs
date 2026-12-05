@@ -53,7 +53,7 @@ Sync (`roblox_sync` or `/roblox:sync`) and cache clearing use the same cache dir
 
 Here `~` denotes your home directory. By default, cache files are stored outside your project or Obsidian vault.
 
-`roblox_health` and `/roblox:health` report cache freshness using a **7-day stale threshold** based on `metadata.json` `lastSync`. Fresh caches stay compact; stale or missing caches include a short recommendation to run `roblox_sync`.
+`roblox_health` and `/roblox:health` report cache freshness using a **7-day stale threshold** based on `metadata.json` `lastSync`. Fresh caches stay compact; stale or missing caches include a short recommendation to run `roblox_sync`. A stale cache reports its age as a lower bound, e.g. `stale (last sync at least 7 days ago)`, because the age is floored to whole days.
 
 DevForum search results are cached for 1 hour in `devforum-cache.json` and are deleted by `roblox_clear_cache` and `/roblox:clear-cache`.
 

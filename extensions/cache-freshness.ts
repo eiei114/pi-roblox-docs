@@ -91,8 +91,11 @@ export function formatCacheFreshnessLines(freshness: CacheFreshnessInfo): string
   }
 
   if (freshness.state === "stale") {
+    // The age label floors to whole days, so at the stale boundary "7 days ago"
+    // would read as an exact age. Mark it as a lower bound instead.
+    const age = freshness.ageMs === null ? freshness.ageLabel : `at least ${freshness.ageLabel}`;
     return [
-      `Cache freshness: stale (last sync ${freshness.ageLabel})`,
+      `Cache freshness: stale (last sync ${age})`,
       "Recommendation: run roblox_sync to refresh local API docs.",
     ];
   }

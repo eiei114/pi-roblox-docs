@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.6] - Unreleased
+
+### Fixed
+
+- `roblox_health` now reports a stale cache's age as a lower bound, e.g. `stale (last sync at least 7 days ago)`, so the floored day count no longer reads as an exact age at the 7-day stale threshold. Fresh and never-synced lines are unchanged (DOT-4710).
+
 ## [0.5.5] - Unreleased
 
 ### Fixed
