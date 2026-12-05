@@ -60,7 +60,7 @@ no known compliance gaps.
 | --- | --- | --- | --- | --- |
 | 2.1 | Token-efficiency pass on tool output. Profile `truncateOutput()` / `firstSentence()` budgets (`MAX_OUTPUT_CHARS`) and trim redundant fields in `roblox_search` / `roblox_get_class` results. | perf | minor | Representative queries return measurably shorter output; behavioral tests pin the new shape. |
 | 2.2 | Cold-start audit: measure extension load + lazy `loadData()` cost; defer all file reads until first tool call. | perf | minor | A startup benchmark is added to the repo; load path does no I/O at registration time. |
-| 2.3 | Document design boundaries (cache ↔ data ↔ search ↔ tool) in an `ARCHITECTURE.md` section or inline module headers. | design | patch | Each layer's responsibility is written down; refactor optional and UX-neutral. |
+| 2.3 | Document design boundaries (cache ↔ data ↔ search ↔ tool) in an `ARCHITECTURE.md` section or inline module headers. | design | patch | ✅ done — `docs/architecture.md` (shipped in `docs/`, not root, so it reaches npm users) names each layer's files, responsibility and boundary rule, with one-line notes where current behaviour deviates; linked from `docs/usage.md`. Lands in v0.5.8. |
 | 2.4 | Search scoring review (`scoreSearchItem`): confirm ranking matches user intent for common queries (deprecated members, enums, inheritance). No contract change. | quality | minor | A corpus of query→expected-top-hit cases is added as tests. |
 
 ## Phase 3 — Month 3: API coverage & caching maturity
@@ -120,7 +120,7 @@ index hit-rate) so coverage is observable rather than anecdotal.
 
 ## `pi-extension-template` compliance checklist
 
-Current status as of v0.5.7. Deviations are tracked here so they are intentional.
+Current status as of v0.5.8. Deviations are tracked here so they are intentional.
 
 | Item | Status | Note |
 | --- | --- | --- |

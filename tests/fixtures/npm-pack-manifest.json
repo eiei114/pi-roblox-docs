@@ -4,6 +4,7 @@
   "README.md",
   "ROADMAP.md",
   "SECURITY.md",
+  "docs/architecture.md",
   "docs/examples.md",
   "docs/release.md",
   "docs/verification/pi-sdk-smoke.json",

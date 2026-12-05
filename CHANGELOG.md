@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.8] - Unreleased
+
+### Documentation
+
+- Add `docs/architecture.md` describing the cache, data, search and tool layer boundaries (responsibilities, implementing files, boundary rules, and one-line notes where current behaviour deviates), linked from `docs/usage.md` and `README.md`; ROADMAP Phase 2.3 marked done (DOT-4865).
+
 ## [0.5.7] - Unreleased
 
 ### Fixed
