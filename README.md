@@ -99,6 +99,7 @@ After the first sync, use `roblox_search`, `roblox_get_class`, `roblox_get_membe
 For detailed workflows, cache policy, Luau-vs-class guidance, and tool examples, see:
 
 - [`docs/usage.md`](docs/usage.md)
+- [`docs/architecture.md`](docs/architecture.md)
 - [`docs/examples.md`](docs/examples.md)
 
 ## Package contents
@@ -106,7 +107,7 @@ For detailed workflows, cache policy, Luau-vs-class guidance, and tool examples,
 | Path | Purpose |
 |---|---|
 | `extensions/` | Pi TypeScript extension entrypoint and helper modules |
-| `docs/` | Optional supporting docs (usage, examples, release) |
+| `docs/` | Optional supporting docs (usage, architecture, examples, release) |
 | `README.md` | GitHub/npm entrypoint |
 | `LICENSE` | MIT license |
 | `CHANGELOG.md` | Release history |
@@ -136,6 +137,7 @@ See [`docs/release.md`](docs/release.md) for Trusted Publishing setup and workfl
 `docs/` is optional supporting documentation, not a fixed template doc set. README stays the GitHub/npm entrypoint.
 
 - [`docs/usage.md`](docs/usage.md) — cache policy, data sources, Luau vs class lookup, troubleshooting
+- [`docs/architecture.md`](docs/architecture.md) — cache, data, search and tool layer boundaries for contributors
 - [`docs/examples.md`](docs/examples.md) — tool and command examples
 - [`docs/release.md`](docs/release.md) — Trusted Publishing and release workflow
 
