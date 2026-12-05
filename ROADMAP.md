@@ -120,7 +120,7 @@ index hit-rate) so coverage is observable rather than anecdotal.
 
 ## `pi-extension-template` compliance checklist
 
-Current status as of v0.5.5. Deviations are tracked here so they are intentional.
+Current status as of v0.5.6. Deviations are tracked here so they are intentional.
 
 | Item | Status | Note |
 | --- | --- | --- |

@@ -31,7 +31,26 @@ test("assessCacheFreshness reports stale when last sync exceeds the threshold", 
   const freshness = assessCacheFreshness({ lastSync, hasApiDump: true, hasApiDocs: true }, now);
   assert.equal(freshness.state, "stale");
   assert.deepEqual(formatCacheFreshnessLines(freshness), [
-    "Cache freshness: stale (last sync 8 days ago)",
+    "Cache freshness: stale (last sync at least 8 days ago)",
+    "Recommendation: run roblox_sync to refresh local API docs.",
+  ]);
+});
+
+test("assessCacheFreshness stays fresh at exactly the 7-day threshold", () => {
+  const lastSync = new Date(now - CACHE_STALE_THRESHOLD_MS).toISOString();
+  const freshness = assessCacheFreshness({ lastSync, hasApiDump: true, hasApiDocs: true }, now);
+  assert.equal(freshness.state, "fresh");
+  assert.equal(freshness.ageLabel, "7 days ago");
+  assert.deepEqual(formatCacheFreshnessLines(freshness), ["Cache freshness: fresh (synced 7 days ago)"]);
+});
+
+test("assessCacheFreshness reports stale one second past the threshold with an at-least age", () => {
+  const lastSync = new Date(now - CACHE_STALE_THRESHOLD_MS - 1000).toISOString();
+  const freshness = assessCacheFreshness({ lastSync, hasApiDump: true, hasApiDocs: true }, now);
+  assert.equal(freshness.state, "stale");
+  assert.equal(freshness.ageLabel, "7 days ago");
+  assert.deepEqual(formatCacheFreshnessLines(freshness), [
+    "Cache freshness: stale (last sync at least 7 days ago)",
     "Recommendation: run roblox_sync to refresh local API docs.",
   ]);
 });
