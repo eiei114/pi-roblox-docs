@@ -125,3 +125,61 @@ for (const testCase of memberNotFoundCases) {
     assert.deepEqual(result.details, testCase.details);
   });
 }
+
+const enumMissCases = [
+  {
+    name: "near-miss spelling",
+    params: { enumName: "Materail" },
+    text: 'Enum "Materail" not found. Did you mean: Material?',
+    details: { error: "not_found", suggestions: ["Material"] },
+  },
+  {
+    name: "separator alias",
+    params: { enumName: "easing style" },
+    text: 'Enum "easing style" not found. Did you mean: EasingStyle?',
+    details: { error: "not_found", suggestions: ["EasingStyle"] },
+  },
+  {
+    name: "prefix of a longer name",
+    params: { enumName: "key" },
+    text: 'Enum "key" not found. Did you mean: KeyCode?',
+    details: { error: "not_found", suggestions: ["KeyCode"] },
+  },
+  {
+    name: "no close match",
+    params: { enumName: "NotAnEnum" },
+    text: 'Enum "NotAnEnum" not found.',
+    details: { error: "not_found", suggestions: [] },
+  },
+];
+
+for (const testCase of enumMissCases) {
+  test(`roblox_get_enum suggests enum lookup targets for ${testCase.name}`, async () => {
+    await mkdir(testCacheDir, { recursive: true });
+    await copyFile(new URL("./fixtures/enum-suggestions-api-dump.json", import.meta.url), join(testCacheDir, "api-dump.json"));
+    await writeFile(join(testCacheDir, "api-docs-en-us.json"), "{}", "utf8");
+    const { tools, pi } = createMockPi();
+    registerRobloxDocsExtension(pi);
+
+    const result = await tools.get("roblox_get_enum").execute("test-call", testCase.params);
+
+    assert.equal(result.content[0].text, testCase.text);
+    assert.deepEqual(result.details, testCase.details);
+  });
+}
+
+test("roblox_get_enum keeps returning values for an exact enum name", async () => {
+  await mkdir(testCacheDir, { recursive: true });
+  await copyFile(new URL("./fixtures/enum-suggestions-api-dump.json", import.meta.url), join(testCacheDir, "api-dump.json"));
+  await writeFile(join(testCacheDir, "api-docs-en-us.json"), "{}", "utf8");
+  const { tools, pi } = createMockPi();
+  registerRobloxDocsExtension(pi);
+
+  const result = await tools.get("roblox_get_enum").execute("test-call", { enumName: "Material" });
+  const text = result.content[0].text;
+
+  assert.match(text, /^ENUM: Material\nValues \(2\):/);
+  assert.match(text, /Plastic = 256/);
+  assert.match(text, /Wood = 512/);
+  assert.deepEqual(result.details, { enumName: "Material", itemCount: 2 });
+});
