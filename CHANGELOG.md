@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.11] - Unreleased
+
+### Fixed
+
+- `roblox_get_enum` now builds its miss suggestions from the enum lookup index (`suggestEnums`), the same alias/near-miss path `roblox_lookup_enum` uses, so a mistyped or abbreviated name such as `Materail` suggests `Material` instead of returning no suggestion. The exact-name path and the `Enum "<enumName>" not found. Did you mean: ...?` message shape are unchanged (DOT-4995).
+
 ## [0.5.10] - Unreleased
 
 ### Fixed

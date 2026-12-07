@@ -1160,7 +1160,9 @@ export default function (pi: ExtensionAPI) {
       if (!data) return toolText(notSyncedMessage(), { error: "not_synced", cacheDir: getCacheDir() });
       const enumInfo = data.enumMap.get(normalizeName(params.enumName));
       if (!enumInfo) {
-        const suggestions = search(data, params.enumName, 5).filter((result) => result.type === "enum").map((result) => result.name);
+        // Same alias/near-miss index roblox_lookup_enum uses, so a direct
+        // roblox_get_enum miss is just as actionable.
+        const suggestions = suggestEnums(data.enumLookup, params.enumName, 5).map((item) => item.name);
         return toolText(`Enum "${params.enumName}" not found.${suggestions.length ? ` Did you mean: ${suggestions.join(", ")}?` : ""}`, { error: "not_found", suggestions });
       }
       const output = truncateOutput(formatEnumValues(enumInfo)).text;
