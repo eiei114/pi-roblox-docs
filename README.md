@@ -125,10 +125,7 @@ npm run check
 
 This package is configured for npm Trusted Publishing. No `NPM_TOKEN` is stored in the repo.
 
-```bash
-npm version patch
-git push
-```
+Merging or pushing to `main` does not publish. Version bumps happen in pull requests (`package.json` + `CHANGELOG.md`). To ship a release, manually dispatch **Auto Release** (`.github/workflows/auto-release.yml`) on `main` from GitHub Actions. It creates the `v<version>` tag and GitHub Release when that tag does not exist yet, then explicitly dispatches **Publish** (`.github/workflows/publish.yml`). Publish also runs on `v*.*.*` tag pushes and published GitHub Releases, and can be dispatched manually with an optional `ref` input.
 
 See [`docs/release.md`](docs/release.md) for Trusted Publishing setup and workflow details.
 
