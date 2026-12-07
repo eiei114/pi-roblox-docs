@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.9] - Unreleased
+
+### Documentation
+
+- Refresh the README Release section and `docs/release.md` to match the actual manual-dispatch release flow: merging to `main` does not publish, version bumps happen in PRs, Auto Release runs only via `workflow_dispatch` on `main`, and Publish runs on `v*.*.*` tag pushes, published releases, or manual dispatch with an optional `ref`. Trusted Publishing / no-`NPM_TOKEN` guidance is unchanged (DOT-4993).
+
 ## [0.5.8] - Unreleased
 
 ### Documentation
