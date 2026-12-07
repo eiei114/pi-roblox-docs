@@ -1091,10 +1091,14 @@ export default function (pi: ExtensionAPI) {
     async execute(_toolCallId, params) {
       const data = await loadData(DEFAULT_LANGUAGE);
       if (!data) return toolText(notSyncedMessage(), { error: "not_synced", cacheDir: getCacheDir() });
+      const cls = data.classMap.get(normalizeName(params.className));
+      if (!cls) {
+        const suggestions = search(data, params.className, 5).filter((result) => result.type === "class").map((result) => result.name);
+        return toolText(`Class "${params.className}" not found.${suggestions.length ? ` Did you mean: ${suggestions.join(", ")}?` : ""}`, { error: "not_found", suggestions });
+      }
       const found = findMember(data, params.className, params.memberName);
       if (!found) {
-        const cls = data.classMap.get(normalizeName(params.className));
-        const suggestions = (cls?.Members ?? []).filter((member) => normalizeName(member.Name ?? "").includes(normalizeName(params.memberName))).slice(0, 8).map((member) => member.Name);
+        const suggestions = (cls.Members ?? []).filter((member) => normalizeName(member.Name ?? "").includes(normalizeName(params.memberName))).slice(0, 8).map((member) => member.Name);
         return toolText(`Member "${params.memberName}" not found in ${params.className}.${suggestions.length ? ` Similar: ${suggestions.join(", ")}` : ""}`, { error: "not_found", suggestions: suggestions.filter(Boolean) });
       }
       const output = formatMember(data, found.owner, found.requestedClassName, found.member);
