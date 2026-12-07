@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.10] - Unreleased
+
+### Fixed
+
+- `roblox_get_member` now reports an unknown class as `Class "<className>" not found.` with similar class-name suggestions, matching `roblox_get_class`, instead of the misleading `Member "<memberName>" not found in <className>.` that implied the class exists. The unknown-member-on-known-class message and its similar-member suggestions are unchanged (DOT-4994).
+
 ## [0.5.9] - Unreleased
 
 ### Documentation

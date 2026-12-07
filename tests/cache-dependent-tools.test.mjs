@@ -89,3 +89,39 @@ for (const [className, expectedSubclass] of [["basepart", undefined], ["part", "
     assert.deepEqual(result.details, { className: "BasePart", memberName: "Anchored", memberType: "Property" });
   });
 }
+
+const memberNotFoundCases = [
+  {
+    name: "unknown class with a close match",
+    params: { className: "Base", memberName: "Anchored" },
+    text: 'Class "Base" not found. Did you mean: BasePart?',
+    details: { error: "not_found", suggestions: ["BasePart"] },
+  },
+  {
+    name: "unknown class without a close match",
+    params: { className: "TweenServce", memberName: "Create" },
+    text: 'Class "TweenServce" not found.',
+    details: { error: "not_found", suggestions: [] },
+  },
+  {
+    name: "unknown member on a known class",
+    params: { className: "BasePart", memberName: "Anchor" },
+    text: 'Member "Anchor" not found in BasePart. Similar: Anchored',
+    details: { error: "not_found", suggestions: ["Anchored"] },
+  },
+];
+
+for (const testCase of memberNotFoundCases) {
+  test(`roblox_get_member reports ${testCase.name}`, async () => {
+    await mkdir(testCacheDir, { recursive: true });
+    await copyFile(new URL("./fixtures/member-inheritance-api-dump.json", import.meta.url), join(testCacheDir, "api-dump.json"));
+    await writeFile(join(testCacheDir, "api-docs-en-us.json"), "{}", "utf8");
+    const { tools, pi } = createMockPi();
+    registerRobloxDocsExtension(pi);
+
+    const result = await tools.get("roblox_get_member").execute("test-call", testCase.params);
+
+    assert.equal(result.content[0].text, testCase.text);
+    assert.deepEqual(result.details, testCase.details);
+  });
+}
