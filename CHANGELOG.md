@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.12] - Unreleased
+
+### Changed
+
+- Update the pinned development Pi SDK modules (`@earendil-works/pi-agent-core`, `pi-ai`, `pi-coding-agent`, `pi-tui`) from 1.7.0 to 1.8.0 and refresh `docs/verification/pi-sdk-smoke.json` from a real 1.8.0 host: command inventory, `setStatus`, handled feature/warning responses, reload cleanup, and the native shell version/exit/stderr checks all pass unchanged, with no observed behavior difference from 1.7.0 (DOT-5022, Dependabot PR #72).
+
 ## [0.5.11] - Unreleased
 
 ### Fixed
