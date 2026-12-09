@@ -1,0 +1,50 @@
+{
+  "@roblox/globaltype/BasePart": {
+    "documentation": "An abstract base class for every class that represents a physical part in the world."
+  },
+  "@roblox/globaltype/BasePart.Anchored": {
+    "documentation": "Determines whether the part stays fixed in place when no forces act on it. Anchored parts never fall or drift."
+  },
+  "@roblox/globaltype/BasePart.Velocity": {
+    "documentation": "Deprecated in favour of AssemblyLinearVelocity. Reports the linear velocity of the part in studs per second."
+  },
+  "@roblox/globaltype/Part": {
+    "documentation": "A block, cylinder or ball that builders use to assemble a place."
+  },
+  "@roblox/globaltype/Part.Shape": {
+    "documentation": "Determines whether the part renders as a block, a ball or a cylinder."
+  },
+  "@roblox/globaltype/Part.BreakJoints": {
+    "documentation": "Breaks every joint that connects this part to a neighbouring part."
+  },
+  "@roblox/globaltype/Humanoid": {
+    "documentation": "A special model that controls the health, movement and state of a character."
+  },
+  "@roblox/globaltype/Humanoid.Health": {
+    "documentation": "Determines the current health of the Humanoid, between zero and MaxHealth. When Health reaches zero the character dies. TakeDamage lowers Health by the requested amount."
+  },
+  "@roblox/globaltype/Humanoid.HealthChanged": {
+    "documentation": "Fires whenever the Health of the Humanoid changes."
+  },
+  "@roblox/globaltype/Humanoid.JumpPower": {
+    "documentation": "Determines how high the character jumps when Jump is set."
+  },
+  "@roblox/globaltype/Humanoid.GetState": {
+    "documentation": "Returns the current physics state of the Humanoid as an Enum.HumanoidStateType."
+  },
+  "@roblox/globaltype/TweenBase": {
+    "documentation": "The base class for every tween object that TweenService plays."
+  },
+  "@roblox/globaltype/TweenService": {
+    "documentation": "A service that creates and plays smooth property tweens."
+  },
+  "@roblox/globaltype/TweenService.Create": {
+    "documentation": "Creates a Tween that animates the properties of the given instance using the supplied TweenInfo."
+  },
+  "@roblox/globaltype/TweenInfo": {
+    "documentation": "Stores the timing properties of a tween, such as duration, repetition and easing."
+  },
+  "@roblox/globaltype/TweenInfo.EasingStyle": {
+    "documentation": "The easing style the tween uses to interpolate over time."
+  }
+}

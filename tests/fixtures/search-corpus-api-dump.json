@@ -1,0 +1,102 @@
+{
+  "Version": 1,
+  "Classes": [
+    {
+      "Name": "BasePart",
+      "Superclass": "PVInstance",
+      "Members": [
+        { "MemberType": "Property", "Name": "Anchored", "ValueType": "bool" },
+        { "MemberType": "Property", "Name": "CanCollide", "ValueType": "bool" },
+        { "MemberType": "Property", "Name": "Transparency", "ValueType": "float" },
+        { "MemberType": "Property", "Name": "Velocity", "ValueType": "float", "Tags": ["Deprecated"] },
+        { "MemberType": "Property", "Name": "AssemblyLinearVelocity", "ValueType": "float" },
+        { "MemberType": "Event", "Name": "Touched", "Parameters": [{ "Name": "otherPart", "Type": "BasePart" }] }
+      ]
+    },
+    {
+      "Name": "Part",
+      "Superclass": "BasePart",
+      "Members": [
+        { "MemberType": "Property", "Name": "Shape", "ValueType": "Enum.PartType" },
+        { "MemberType": "Function", "Name": "BreakJoints", "Parameters": [], "ReturnType": "void" }
+      ]
+    },
+    {
+      "Name": "Humanoid",
+      "Superclass": "Instance",
+      "Members": [
+        { "MemberType": "Property", "Name": "Health", "ValueType": "float" },
+        { "MemberType": "Property", "Name": "MaxHealth", "ValueType": "float" },
+        { "MemberType": "Property", "Name": "WalkSpeed", "ValueType": "float" },
+        { "MemberType": "Property", "Name": "JumpPower", "ValueType": "float" },
+        { "MemberType": "Event", "Name": "HealthChanged", "Parameters": [{ "Name": "health", "Type": "float" }] },
+        { "MemberType": "Event", "Name": "Died", "Parameters": [] },
+        { "MemberType": "Function", "Name": "TakeDamage", "Parameters": [{ "Name": "amount", "Type": "float" }], "ReturnType": "void" },
+        { "MemberType": "Function", "Name": "GetState", "Parameters": [], "ReturnType": "Enum.HumanoidStateType" }
+      ]
+    },
+    {
+      "Name": "TweenBase",
+      "Superclass": "Instance",
+      "Members": [
+        { "MemberType": "Function", "Name": "Play", "Parameters": [], "ReturnType": "void" },
+        { "MemberType": "Function", "Name": "Cancel", "Parameters": [], "ReturnType": "void" },
+        { "MemberType": "Property", "Name": "TweenInfo", "ValueType": "TweenInfo" }
+      ]
+    },
+    {
+      "Name": "TweenService",
+      "Superclass": "Instance",
+      "Tags": ["Service"],
+      "Members": [
+        { "MemberType": "Function", "Name": "Create", "Parameters": [{ "Name": "instance", "Type": "Instance" }, { "Name": "tweenInfo", "Type": "TweenInfo" }], "ReturnType": "Tween" },
+        { "MemberType": "Function", "Name": "GetValue", "Parameters": [{ "Name": "alpha", "Type": "float" }, { "Name": "easingStyle", "Type": "Enum.EasingStyle" }, { "Name": "easingDirection", "Type": "Enum.EasingDirection" }], "ReturnType": "float" }
+      ]
+    },
+    {
+      "Name": "TweenInfo",
+      "Superclass": "<<<ROOT>>>",
+      "Members": [
+        { "MemberType": "Property", "Name": "EasingStyle", "ValueType": "Enum.EasingStyle" },
+        { "MemberType": "Property", "Name": "EasingDirection", "ValueType": "Enum.EasingDirection" },
+        { "MemberType": "Property", "Name": "Time", "ValueType": "float" },
+        { "MemberType": "Property", "Name": "RepeatCount", "ValueType": "int" }
+      ]
+    }
+  ],
+  "Enums": [
+    {
+      "Name": "EasingStyle",
+      "Items": [
+        { "Name": "Linear", "Value": 0 },
+        { "Name": "Sine", "Value": 1 },
+        { "Name": "Quad", "Value": 2 },
+        { "Name": "Back", "Value": 3 }
+      ]
+    },
+    {
+      "Name": "EasingDirection",
+      "Items": [
+        { "Name": "In", "Value": 0 },
+        { "Name": "Out", "Value": 1 },
+        { "Name": "InOut", "Value": 2 }
+      ]
+    },
+    {
+      "Name": "HumanoidStateType",
+      "Items": [
+        { "Name": "Running", "Value": 8 },
+        { "Name": "Jumping", "Value": 11 },
+        { "Name": "Dead", "Value": 15 }
+      ]
+    },
+    {
+      "Name": "PartType",
+      "Items": [
+        { "Name": "Ball", "Value": 0 },
+        { "Name": "Block", "Value": 1 },
+        { "Name": "Cylinder", "Value": 2 }
+      ]
+    }
+  ]
+}
