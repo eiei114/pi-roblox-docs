@@ -25,6 +25,10 @@ downloads, ranks, or formats tool output.
   `api-docs-<language>.json`, `metadata.json`, `devforum-cache.json`.
   `readMeta()` and `hasUsableCache()` read and validate `metadata.json`
   (`version`, `apiDumpVersion`, `language`, `lastSync`).
+  `clearRobloxCache()` removes the whole directory when it resolves to
+  `defaultCacheDir()`, and only those four known files (leaving the directory
+  and anything else in it) when `isExternalCacheDir()` reports an override; it
+  returns `deletedFiles` and `ownedFilesOnly` for `formatClearCacheMessage()`.
 - `extensions/cache-freshness.ts` — `CACHE_STALE_THRESHOLD_MS` (7 days),
   `assessCacheFreshness()` (fresh / stale / never_synced from `lastSync` and
   cache-file presence), `formatCacheFreshnessLines()`, `formatSyncAge()`,
@@ -120,7 +124,9 @@ only through the data layer.
   `formatSearchResults()`, `formatClass()`, `formatMember()`,
   `formatDevForumResults()` and the enum/Luau `format*` helpers, wrap results
   with `toolText()`, and return the shared `notSyncedMessage()` when the cache
-  is missing.
+  is missing. The `/roblox:clear-cache` handler guards its confirmation with
+  `!ctx.hasUI ||`, so a headless host clears the cache instead of waiting on a
+  dialog nobody can answer.
 - `extensions/text-utils.ts` — `clampLimit()`, `firstSentence()` and
   `truncateOutput()` with `MAX_OUTPUT_CHARS` (45,000): the truncation guard
   that long-form output passes through before it reaches Pi.
