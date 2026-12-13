@@ -174,9 +174,9 @@ interface DevForumCacheFile {
 let loadedData: LoadedData | undefined;
 let devForumLastRequest = 0;
 
-function getCacheDir(): string {
-  if (process.env.PI_ROBLOX_DOCS_CACHE_DIR) return process.env.PI_ROBLOX_DOCS_CACHE_DIR;
-
+// Exported so tests can redirect the OS default cache location into a temporary
+// directory and assert the whole-directory branch; not part of the tool surface.
+export function defaultCacheDir(): string {
   if (process.platform === "win32") {
     return path.join(process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData", "Local"), "pi-roblox-docs");
   }
@@ -186,6 +186,21 @@ function getCacheDir(): string {
   }
 
   return path.join(process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), ".cache"), "pi-roblox-docs");
+}
+
+function getCacheDir(): string {
+  if (process.env.PI_ROBLOX_DOCS_CACHE_DIR) return process.env.PI_ROBLOX_DOCS_CACHE_DIR;
+
+  return defaultCacheDir();
+}
+
+// The OS default directory is created and fully owned by this package, so
+// clearing it may remove the directory itself. A PI_ROBLOX_DOCS_CACHE_DIR
+// override is used verbatim and can point anywhere, so any directory that does
+// not resolve to the default is treated as external: only known cache files are
+// deleted there, never the directory or unrelated files inside it.
+function isExternalCacheDir(dir: string): boolean {
+  return dir !== defaultCacheDir();
 }
 
 function cachePaths(language = DEFAULT_LANGUAGE) {
@@ -320,21 +335,44 @@ export async function syncRobloxData(force: boolean, language: string, signal?: 
   return { ...meta, cacheDir: paths.dir, downloaded, skipped: false };
 }
 
-export async function clearRobloxCache(): Promise<{ cacheDir: string; existed: boolean }> {
-  const dir = getCacheDir();
-  const existed = await exists(dir);
-  if (existed) {
-    await rm(dir, { recursive: true, force: true });
-  }
-  loadedData = undefined;
-  return { cacheDir: dir, existed };
+export interface ClearCacheResult {
+  cacheDir: string;
+  existed: boolean;
+  deletedFiles: string[];
+  ownedFilesOnly: boolean;
 }
 
-export function formatClearCacheMessage(result: { cacheDir: string; existed: boolean }): string {
-  const statusLine = result.existed
-    ? `Roblox docs cache cleared.\nDeleted: ${result.cacheDir}`
-    : `Roblox docs cache was already empty.\nCache path: ${result.cacheDir}`;
-  return `${statusLine}\n\nRun roblox_sync before roblox_search and other API lookups work again.`;
+export async function clearRobloxCache(): Promise<ClearCacheResult> {
+  const paths = cachePaths(DEFAULT_LANGUAGE);
+  const ownedFilesOnly = isExternalCacheDir(paths.dir);
+  const ownedFiles = [paths.apiDump, paths.apiDocs, paths.devForumCache, paths.meta];
+  const existed = await exists(paths.dir);
+  const present = await Promise.all(ownedFiles.map((file) => exists(file)));
+  const presentFiles = ownedFiles.filter((_file, index) => present[index]);
+  const deletedFiles = presentFiles.map((file) => path.basename(file));
+
+  if (existed) {
+    if (ownedFilesOnly) {
+      await Promise.all(presentFiles.map((file) => rm(file, { force: true })));
+    } else {
+      await rm(paths.dir, { recursive: true, force: true });
+    }
+  }
+
+  loadedData = undefined;
+  return { cacheDir: paths.dir, existed, deletedFiles, ownedFilesOnly };
+}
+
+export function formatClearCacheMessage(result: ClearCacheResult): string {
+  const syncReminder = "Run roblox_sync before roblox_search and other API lookups work again.";
+  if (result.deletedFiles.length === 0) {
+    return `Roblox docs cache was already empty.\nCache path: ${result.cacheDir}\n\n${syncReminder}`;
+  }
+  if (!result.ownedFilesOnly) {
+    return `Roblox docs cache cleared.\nDeleted: ${result.cacheDir}\n\n${syncReminder}`;
+  }
+  const deleted = result.deletedFiles.map((name) => path.join(result.cacheDir, name)).join("\n");
+  return `Roblox docs cache cleared (package-owned files only).\nDeleted:\n${deleted}\nKept: ${result.cacheDir} and every other file in it, because PI_ROBLOX_DOCS_CACHE_DIR points outside the default cache location.\n\n${syncReminder}`;
 }
 
 export async function inspectCacheHealth(language = DEFAULT_LANGUAGE): Promise<{
@@ -1253,8 +1291,11 @@ export default function (pi: ExtensionAPI) {
   pi.registerCommand("roblox:clear-cache", {
     description: "Delete local Roblox docs cache",
     handler: async (_args, ctx) => {
-      const ok = await ctx.ui.confirm("Clear Roblox docs cache?", `Delete local cache at:\n${getCacheDir()}\n\nProject files will not be touched.`);
-      if (!ok) {
+      // A headless host never answers a confirm dialog, so the same guard shape
+      // pi-retention uses runs the clear without asking; the result message
+      // names the deleted paths instead of a prompt.
+      const confirmed = !ctx.hasUI || (await ctx.ui.confirm("Clear Roblox docs cache?", `Delete local cache at:\n${getCacheDir()}\n\nProject files will not be touched.`));
+      if (!confirmed) {
         ctx.ui.notify("Cancelled Roblox docs cache clear.", "info");
         return;
       }

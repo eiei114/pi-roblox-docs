@@ -49,7 +49,7 @@ For maintenance direction and phased goals, see [`ROADMAP.md`](ROADMAP.md).
 | `/roblox:sync --force` | Redownload even when versions match |
 | `/roblox:health` | Show cache/index status and freshness |
 | `/roblox:devforum <query>` | Search DevForum discussions |
-| `/roblox:clear-cache` | Delete local cache after confirmation |
+| `/roblox:clear-cache` | Delete local cache (confirmation only when a UI is available) |
 
 ## Install
 

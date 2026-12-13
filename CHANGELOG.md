@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.13] - Unreleased
+
+### Fixed
+
+- `/roblox:clear-cache` no longer stalls on a host without a dialog-capable UI. The handler guards its confirmation with `!ctx.hasUI ||`, the same shape pi-retention uses, so headless Pi (`print`/`json` mode, CI, agents) clears the cache and reports the deleted paths instead of waiting for an answer that never arrives. The interactive prompt wording and the decline/cancel path are unchanged (DOT-5256).
+- `clearRobloxCache()` deletes only package-owned files when `PI_ROBLOX_DOCS_CACHE_DIR` resolves outside the default OS cache location: `api-dump.json`, `api-docs-<language>.json`, `devforum-cache.json` and `metadata.json` are removed with `rm({ force: true })`, while the directory itself and any other file in it stay. The default OS cache directory (`defaultCacheDir()`) is still removed wholesale. The result now carries `deletedFiles` and `ownedFilesOnly`, which `formatClearCacheMessage()` prints, so a misconfigured override can no longer recursively delete an arbitrary directory (DOT-5256).
+
 ## [0.5.12] - Unreleased
 
 ### Changed

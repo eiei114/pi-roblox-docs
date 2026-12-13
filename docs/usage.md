@@ -45,7 +45,7 @@ Use `roblox_lookup_enum` when the enum name is fuzzy, abbreviated, or misspelled
 
 ## Cache
 
-Sync (`roblox_sync` or `/roblox:sync`) and cache clearing use the same cache directory. A non-empty `PI_ROBLOX_DOCS_CACHE_DIR` in Pi's environment takes precedence over the OS defaults below. It is the cache directory itself; the extension does not append `pi-roblox-docs` to it.
+Sync (`roblox_sync` or `/roblox:sync`) and cache clearing use the same cache directory. A non-empty `PI_ROBLOX_DOCS_CACHE_DIR` in Pi's environment takes precedence over the OS defaults below. It is the cache directory itself; the extension does not append `pi-roblox-docs` to it. An override that resolves anywhere other than the OS default is treated as an **external** directory when clearing; see Clearing cache below.
 
 - Windows: `%LOCALAPPDATA%/pi-roblox-docs`, or `~/AppData/Local/pi-roblox-docs` if `LOCALAPPDATA` is unset
 - macOS: `~/Library/Caches/pi-roblox-docs`
@@ -61,9 +61,14 @@ If the upstream `version.txt` check fails during `roblox_sync` (offline, proxy, 
 
 ### Clearing cache
 
-Use `roblox_clear_cache` or `/roblox:clear-cache` when local sync or index data looks corrupted, you suspect stale files after manual edits, or you want a clean re-download. Both delete the entire resolved cache directory and all its contents, whether it comes from the OS default or the override.
+Use `roblox_clear_cache` or `/roblox:clear-cache` when local sync or index data looks corrupted, you suspect stale files after manual edits, or you want a clean re-download. What gets deleted depends on where the resolved cache directory comes from:
 
-**Set `PI_ROBLOX_DOCS_CACHE_DIR` only to a directory dedicated to this package's cache.** Never point it at a project directory, an Obsidian vault, or a shared cache directory. Check the resolved path before clearing; `/roblox:clear-cache` displays it in the confirmation prompt.
+- **OS default directory** (no `PI_ROBLOX_DOCS_CACHE_DIR`, or an override that resolves to the same path): the entire directory and all its contents, as before. The package creates and owns it.
+- **External `PI_ROBLOX_DOCS_CACHE_DIR`**: only the package-owned cache files — `api-dump.json`, `api-docs-<language>.json`, `devforum-cache.json`, `metadata.json`. The directory itself and every other file in it are left in place, and the result message says so.
+
+`/roblox:clear-cache` asks for confirmation when a dialog-capable UI is available and shows the resolved cache path in that prompt. On a headless host (`ctx.hasUI === false`, for example Pi in `print` or `json` mode, or CI) it runs without asking and names the deleted paths in the result message instead, so the command never waits for an answer nobody can give.
+
+**Set `PI_ROBLOX_DOCS_CACHE_DIR` only to a directory dedicated to this package's cache.** Never point it at a project directory, an Obsidian vault, or a shared cache directory. Clearing an external directory only removes the four known cache files listed above, but the package still writes and reads them there, so check the resolved path before syncing.
 
 After clearing, run `roblox_sync` before `roblox_search` and other API lookup tools work again. `roblox_health` reports missing cache files and `INDEX: not built (run roblox_sync first)` until you sync.
 
