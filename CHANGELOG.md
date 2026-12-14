@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.14] - Unreleased
+
+### Changed
+
+- Add `scripts/bench-startup.mjs` (`npm run bench:startup`), a dev-only cold-start benchmark that measures the two windows of the load path separately: `moduleLoadMs` for importing `extensions/roblox-docs.ts` (module-scope side effects only — today the `package.json` read for the User-Agent, no cache read) and `firstLoadMs` for the first lazy `loadData()` against a warm cache, driven through the exported `inspectCacheHealth()`. `--json` prints one object with `moduleLoadMs`, `firstLoadMs`, `indexedCounts`, `cacheDir`, `platform` and `synced`; with no synced cache it reports `not synced`, performs no network fetch and exits 0. Nothing asserts a threshold, so the timings are informational and not a CI gate. ROADMAP Phase 2.2 is recorded as ⚠️ partial: registration-time I/O removal is left to a separate issue because `resolveUserAgent()` reading `package.json` is DOT-4709 shipped behavior. The packaged file list is unchanged — `scripts/` is not published (DOT-5257).
+
 ## [0.5.13] - Unreleased
 
 ### Fixed
