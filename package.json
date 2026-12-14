@@ -36,6 +36,7 @@
     "smoke:pi": "node scripts/pi-sdk-smoke.mjs",
     "pack:dry": "npm pack --dry-run",
     "coverage:report": "node scripts/coverage-report.mjs",
+    "bench:startup": "node --experimental-strip-types scripts/bench-startup.mjs",
     "version:check": "node scripts/check-version-bump.mjs"
   },
   "publishConfig": {
