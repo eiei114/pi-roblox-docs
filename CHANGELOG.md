@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.16] - 2026-12-29
+
+### Changed
+
+- Update the pinned development Pi SDK modules (`@earendil-works/pi-agent-core`, `pi-ai`, `pi-coding-agent`, `pi-tui`) from 1.8.0 to 1.10.0 and refresh `docs/verification/pi-sdk-smoke.json` from a real 1.10.0 host on macOS (`darwin`): command inventory, `setStatus`, handled feature/warning responses, reload cleanup, and the native shell version/exit/stderr checks all pass unchanged, with no observed behavior difference from 1.8.0 (Dependabot PR #77).
+
 ## [0.5.15] - 2026-12-22
 
 ### Changed
